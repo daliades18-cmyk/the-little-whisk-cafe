@@ -1,16 +1,34 @@
-export default function Home() {
+import { CafeProvider } from '@/components/cafe-provider'
+import { Contact } from '@/components/contact'
+import { DrinkCustomizer } from '@/components/customizer/drink-customizer'
+import { Favorites } from '@/components/favorites'
+import { Footer } from '@/components/footer'
+import { Gallery } from '@/components/gallery'
+import { Hero } from '@/components/hero'
+import { Menu } from '@/components/menu/menu'
+import { MoodFinder } from '@/components/mood-finder'
+import { Navbar } from '@/components/navbar'
+import { OurStory } from '@/components/our-story'
+import { Testimonials } from '@/components/testimonials'
+import { TodaysSpecial } from '@/components/todays-special'
+
+export default function Page() {
   return (
-    <div className="flex min-h-screen items-center justify-center font-sans">
-      <main className="flex w-full max-w-3xl flex-col items-center gap-8 px-6 py-16 text-center sm:items-start sm:text-left">
-        <div className="flex flex-col gap-4">
-          <h1 className="text-4xl font-bold tracking-tight">
-            The Little Whisk
-          </h1>
-          <p className="max-w-md text-lg text-muted-foreground">
-            To get started, send a prompt or modify this page directly.
-          </p>
-        </div>
+    <CafeProvider>
+      <Navbar />
+      <main>
+        <Hero />
+        <Favorites />
+        <Menu />
+        <TodaysSpecial />
+        <DrinkCustomizer />
+        <MoodFinder />
+        <OurStory />
+        <Gallery />
+        <Testimonials />
+        <Contact />
       </main>
-    </div>
-  );
+      <Footer />
+    </CafeProvider>
+  )
 }
